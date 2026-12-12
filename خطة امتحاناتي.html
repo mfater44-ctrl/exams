@@ -1,0 +1,112 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>خطة امتحاناتي</title>
+<meta name="claude:search" content="خطة دراسة يومية للامتحانات النهائية من 13 ديسمبر إلى 12 يناير. فيها مهام كل يوم بعلامة إنجاز، وعد تنازلي للامتحانات، وتقدم كل مادة. Arabic exam study planner and revision tracker.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
+<style>
+/* layout: today first, then exams and progress, then the whole plan */
+:root{--bg:#eef5f4;--card:#fff;--fg:#12302f;--muted:#57716f;--line:#d3e4e2;--accent:#0b7a75;--on:#fff;--warn:#8a4b00;--warnbg:#fff0d6;
+--display:'Baloo Bhaijaan 2',sans-serif;--body:'IBM Plex Sans Arabic',Tahoma,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1b1b;--card:#152727;--fg:#e4f2f0;--muted:#98b5b2;--line:#29413f;--accent:#4cc7bd;--on:#062221;--warn:#ffcf85;--warnbg:#3a2a0e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1b1b;--card:#152727;--fg:#e4f2f0;--muted:#98b5b2;--line:#29413f;--accent:#4cc7bd;--on:#062221;--warn:#ffcf85;--warnbg:#3a2a0e;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.7 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+main{max-width:640px;margin:auto;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.4;text-wrap:balance}
+h1{font-size:2rem}h2{font-size:1.3rem}h3{font-size:1.05rem}
+.next{background:var(--accent);color:var(--on);border-radius:16px;padding:16px 18px;display:flex;gap:16px;align-items:center}
+.next b{font:800 3rem/1 var(--display)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:12px 14px;font-weight:600}
+label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--accent);flex:none}
+input:checked+span{text-decoration:line-through;color:var(--muted)}
+label span{min-width:0}
+.sub{font-weight:600}
+.muted{color:var(--muted);font-size:.9rem}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;text-align:center}
+button{font:600 .9rem var(--body);background:none;color:var(--accent);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+button:disabled{opacity:.35}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.done{opacity:.5}
+progress{width:100%;height:10px;accent-color:var(--accent)}
+details summary{cursor:pointer;font:600 1.1rem var(--display)}
+details .day{margin-top:14px}
+em{font-style:normal;font-size:.75rem;font-weight:600;border-radius:99px;padding:1px 8px;white-space:nowrap;display:inline-block;color:#1c1c1c}
+.r{background:#ffb3d1}.y{background:#ffe58a}.g{background:#b5e8ae}
+</style>
+<main dir="rtl" lang="ar">
+<h1>خطة امتحاناتي 📚</h1>
+<div class="next" id="next"></div>
+<section class="card"><div class="nav"><button id="prev">السابق</button><div><h2 id="dt"></h2><div class="muted" id="dn"></div></div><button id="fwd">التالي</button></div><div id="today"></div></section>
+<div class="warn">📌 يوم الأحد 10/1 عندج امتحانين في نفس القاعة: أحياء 215 وكيمياء 317. جهزي حق الاثنين.</div>
+<section class="card"><h2>تقدمي</h2><div class="muted" id="pt"></div><div id="prog"></div></section>
+<section class="card"><h2>جدول الامتحانات</h2><div id="exams"></div></section>
+<details class="card"><summary>كل أيام الخطة</summary><div id="all"></div></details>
+<section class="card"><h3>طريقة كل جلسة</h3><div class="muted">الأحمر: اقري وافهمي، حلي، وبعدين سكري الكتاب واشرحيه. الأصفر: حلي أسئلة أول وارجعي للي غلطتي فيه. الأخضر: اختبار سريع بدون إعادة قراءة. 45 دقيقة دراسة بدون تلفون، وبعدها 10 دقايق راحة. آخر 10 دقايق من الجلسة سكري الكتاب واكتبي اللي تذكرينه. ليلة الامتحان مراجعة خفيفة ونوم بدري.</div></section>
+</main>
+<script>
+const S={B:'أحياء 215 ⭐',C:'كيمياء 317',P:'فيزياء 312',M:'رياضيات 364',N:'رياضيات 365',A:'عربي 301',E:'إنجليزي 301',H:'تاريخ',D:'دين 301',F:'تربية أسرية',W:'مواطنة'};
+const X=[['2026-12-22','F','7:30 - 9:00'],['2026-12-23','D','7:30 - 9:00'],['2026-12-24','E','9:45 - 11:45'],['2026-12-27','M','7:30 - 9:30'],['2026-12-29','N','7:30 - 9:00'],['2026-12-31','A','7:30 - 9:00'],['2027-01-04','P','7:30 - 9:30'],['2027-01-07','H','9:45 - 11:15'],['2027-01-10','B','9:45 - 11:15'],['2027-01-10','C','9:45 - 11:15'],['2027-01-12','W','9:45 - 11:15']];
+const R=`2026-12-13|Br:الجلد (ص12-17)|Cr:3-1 هاليدات الألكيل (ص102-106)|My:2-5 الدوال الأم والتحويلات الهندسية، بدون المحذوف
+2026-12-14|Br:الجهاز الهيكلي (ص18-24)|Py:2-1 التيار والدوائر الكهربائية|E-:Unit 1: Past Perfect و Noun Modifiers و Reading
+2026-12-15|Cr:3-2 الكحولات والإيثرات (ص107-113)|Nr:6-1 الإحصاء الوصفي|Dr:سوء الظن بالناس والكبر
+2026-12-16|Br:الجهاز العضلي (ص25-29)|My:3-1 و3-2 تقدير وحساب النهايات|Ag:الحقيقة المرة، أغنيات عشق، الاستفهام، الأمر والنهي
+2026-12-17|Br:تركيب الجهاز العصبي (ص40-45)|Cr:3-3 مركبات الكربونيل (ص114-119)|E-:Unit 2: Future tenses و Future Perfect و Reading
+2026-12-18|Nr:6-2 التوزيعات الاحتمالية، بدون مثال 5|Hr:التحولات الاقتصادية والاجتماعية (ص33-41)|Dr:الحسد والغش|A-:حفظ الأبيات 1-5
+2026-12-19|Br:تنظيم الجهاز العصبي (ص46-51)|Py:2-2 استخدام الطاقة الكهربائية|Fy:الإسعافات الأولية، الخمس سنوات الأولى
+2026-12-20|Cr:3-5 البوليمرات (ص127-132)|Fy:النمو النفسي، المشكلات السلوكية|Dr:آداب المجالس والجوار والطريق
+2026-12-21|Br:الحواس (ص52-55)|Fg:مراجعة كل الدروس لامتحان بكرة|Dr:لقمان 20-34 والأدلة 9-14
+2026-12-22|Dg:اختبار ذاتي: أول 8 دروس والأدلة 1-8|Dr:مراجعة نهائية للدروس الحمراء|E-:Unit 3: Comparative Forms و Noun Modifiers
+2026-12-23|E-:Unit 4: Reporting Verbs و Cause and Effect|E-:الكتابة: process، opinion، research، cause and effect|My:2-3 الاتصال وسلوك طرفي التمثيل البياني
+2026-12-24|Br:جهاز الدوران (ص66-74)|My:أسئلة على 2-3 و2-5 و3-1 و3-2
+2026-12-25|Mg:اختبار ذاتي: الفصل 1 و2-1، 2-2، 2-4، 2-6، 3-3، 3-4|Hr:الحرب العالمية الثانية (ص63-75)|Wr:الدرس 1: المرأة في الرؤية التشريعية
+2026-12-26|M-:نموذج امتحان كامل|M-:إعادة حل الأخطاء|Ny:5-2 الصورة القطبية و5-3 ديموافر
+2026-12-27|Nr:تمارين 6-1 و6-2|Br:أسئلة: الجلد والهيكلي
+2026-12-28|Ng:اختبار ذاتي: الفصل 4 و5-1|N-:نموذج امتحان وإعادة الأخطاء|A-:حفظ الأبيات 6-12
+2026-12-29|Ay:ذاكرة المكان وأسلوب الشرط|Ay:الدكان والإثبات والنفي|Cy:الفصل 2: الهيدروكربونات
+2026-12-30|A-:الإنتاج الكتابي: المقالة، التقرير، القصة|Ag:اختبار ذاتي والأبيات كلها|Br:أسئلة: العضلي وتركيب العصبي
+2026-12-31|Py:6-1 و6-2 المجالات الكهرومغناطيسية|Br:أسئلة: تنظيم العصبي والحواس|Wr:الدرس 2: الطفل في الرؤية التشريعية
+2027-01-01|Py:5-1 و5-2 الحث الكهرومغناطيسي|Cg:اختبار ذاتي: الأحماض والقواعد|Hr:الحرب الباردة (ص79-90)
+2027-01-02|Pg:مسائل الفصول 1 و3 و4|Py:مسائل الفصل 2|Br:أسئلة: جهاز الدوران
+2027-01-03|P-:نموذج امتحان كامل|P-:إعادة حل الأخطاء|Wr:الدرس 3: الأولى بالرعاية
+2027-01-04|Hr:حركات التحرر من الاستعمار (ص91-103)|Br:اكتبي من الذاكرة: الجلد والهيكلي والعضلي|Wr:الدرس 4: البعد القانوني للمواطنة
+2027-01-05|Hr:القضية الفلسطينية والحروب العربية (ص105-115)|Br:نموذج امتحان من 100|Cr:أسئلة 3-1 و3-2
+2027-01-06|Hg:الكشوف الجغرافية، النهضة، الحرب العالمية الأولى|H-:مراجعة نهائية لكل الدروس|Cr:أسئلة 3-3 و3-5
+2027-01-07|Br:مراجعة أخطاء النموذج|C-:نموذج امتحان كامل|Wr:الدرس 5: قضايا الشباب
+2027-01-08|Br:نموذج ثاني من 100|C-:مراجعة أخطاء النموذج|Wr:الدرس 6: خدمة المجتمع
+2027-01-09|Br:مراجعة نهائية: الأخطاء والرسومات|C-:مراجعة نهائية: المعادلات والتفاعلات
+2027-01-10|Wr:الدرس 7: المواطنة العالمية، بعد ما ترتاحين
+2027-01-11|Wr:الدرس 8: المواطنة الإقليمية|W-:اختبار ذاتي للدروس الثمانية
+2027-01-12|W-:مراجعة سريعة الصبح، وخلصتي 🎉`;
+const L={r:'<em class="r">ضعيف: ادرسيه من البداية</em>',y:'<em class="y">أعيديه</em>',g:'<em class="g">متقن: اختبري نفسج</em>'};
+const P=R.split('\n').map(l=>{const [d,...t]=l.split('|');return{d,t:t.map((x,i)=>({id:d+'-'+i,s:x[0],l:x[1],text:x.slice(3)}))}});
+const K='exam-plan-v2';let done={};
+try{done=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const $=i=>document.getElementById(i);
+const date=s=>new Date(s+'T00:00:00');
+const fmt=s=>{const d=date(s);return ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)};
+const n=new Date();const now=[n.getFullYear(),n.getMonth()+1,n.getDate()].map(v=>String(v).padStart(2,'0')).join('-');
+let at=P.findIndex(p=>p.d>=now);if(at<0)at=P.length-1;
+function tasks(p){return p.t.map(t=>`<label><input type="checkbox" data-id="${t.id}" ${done[t.id]?'checked':''}><span><span class="sub">${S[t.s]}</span> ${L[t.l]||''}<br>${t.text}</span></label>`).join('')}
+function exam(d){const e=X.filter(x=>x[0]===d);return e.length?`<div class="muted">📝 امتحان هاليوم: ${e.map(x=>S[x[1]]).join(' + ')}</div>`:''}
+function progress(){const all=P.flatMap(p=>p.t),c=all.filter(t=>done[t.id]).length;
+$('pt').textContent=`خلصتي ${c} من ${all.length} مهمة`;
+$('prog').innerHTML=Object.keys(S).map(k=>{const a=all.filter(t=>t.s===k),v=a.filter(t=>done[t.id]).length;return `<div>${S[k]} <span class="muted">${v}/${a.length}</span><br><progress value="${v}" max="${a.length}" aria-label="${S[k]}"></progress></div>`}).join('')}
+function show(){const p=P[at];$('dt').textContent=(p.d===now?'اليوم، ':'')+fmt(p.d);$('dn').textContent=`اليوم ${at+1} من ${P.length}`;
+$('today').innerHTML=exam(p.d)+tasks(p);$('prev').disabled=!at;$('fwd').disabled=at===P.length-1}
+function all(){$('all').innerHTML=P.map(p=>`<div class="day"><h3>${fmt(p.d)}</h3>${exam(p.d)}${tasks(p)}</div>`).join('')}
+const up=X.filter(x=>x[0]>=now);
+if(up.length){const days=Math.round((date(up[0][0])-date(now))/864e5),same=up.filter(x=>x[0]===up[0][0]);
+$('next').innerHTML=`<b>${days}</b><div>${days?'يوم باقي على':'اليوم امتحان'}<h2>${same.map(x=>S[x[1]]).join(' + ')}</h2>${fmt(up[0][0])}</div>`}
+else $('next').innerHTML='<h2>خلصت الامتحانات، مبروك 🎉</h2>';
+$('exams').innerHTML=X.map(x=>`<div class="row ${x[0]<now?'done':''}"><div><span class="sub">${S[x[1]]}</span><div class="muted">${fmt(x[0])}</div></div><div class="muted" dir="ltr">${x[2]}</div></div>`).join('');
+$('prev').onclick=()=>{at--;show()};$('fwd').onclick=()=>{at++;show()};
+document.addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)done[id]=1;else delete done[id];
+try{localStorage.setItem(K,JSON.stringify(done))}catch(x){}
+show();all();progress()});
+show();all();progress();
+</script>
+
+</body></html>
